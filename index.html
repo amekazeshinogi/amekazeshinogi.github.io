@@ -1,50 +1,331 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>tag-art - AIアイコンジェネレーター</title>
-  <meta name="description" content="タグを選ぶだけで、あなただけのアニメ風AIアイコンが作れるサービスです。">
-  <meta http-equiv="refresh" content="3;url=https://amekazeshinogi.github.io/tag-art/">
+  <title>tag-art - タグで作るAIアニメアイコン生成サービス</title>
+  <meta name="description" content="タグを選ぶだけで、あなただけのオリジナルAIアニメアイコンが作れる無料サービス「tag-art」。髪型・表情・服装など豊富なタグから組み合わせて、SNSやプロフィール用のアイコンを簡単生成。">
+  <meta name="keywords" content="AIアイコン,AI icon,アニメアイコン,キャラクター生成,avatar generator,anime icon,tag-art">
+  <meta name="author" content="tag-art">
+  <meta name="robots" content="index, follow">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8200530873041170" crossorigin="anonymous"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6C5CE7;
+      --primary-dark: #4834d4;
+      --accent: #fd79a8;
+      --bg: #fafafa;
+      --surface: #fff;
+      --text: #2d3436;
+      --text-secondary: #636e72;
+      --border: #e9ecef;
+      --radius: 14px;
+      --font: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: #0f0f1a;
-      color: #e0e0e0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 64px 24px 72px;
+      text-align: center;
+    }
+    header .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    header p {
+      font-size: 16px;
+      opacity: .92;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 36px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      transition: transform .2s;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+
+    /* ===== セクション ===== */
+    main { padding: 56px 0 40px; }
+    section { margin-bottom: 56px; }
+    section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    section p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    /* ===== 特徴カード ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ===== 使い方ステップ ===== */
+    .steps {
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .step-num {
+      counter-increment: step;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      font-weight: 700;
+      font-size: 14px;
     }
-    .container {
+    .step-num::before { content: counter(step); }
+    .step-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .step-body p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .faq-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .faq-item p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ===== 中央CTA ===== */
+    .cta-center {
       text-align: center;
-      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
     }
-    h1 {
-      font-size: 2rem;
-      color: #6C5CE7;
-      margin-bottom: 1rem;
-    }
-    p {
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-      color: #aaa;
-    }
-    a {
-      color: #6C5CE7;
+    .cta-center h2 { margin-bottom: 12px; }
+    .cta-center p { margin-bottom: 24px; }
+    .cta-secondary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 32px;
+      border-radius: 999px;
+      transition: background .2s;
     }
-    a:hover { text-decoration: underline; }
+    .cta-secondary:hover { background: var(--primary-dark); }
+
+    /* ===== フッター ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    footer a { color: var(--text-secondary); text-decoration: underline; margin: 0 8px; }
+
+    @media (max-width: 480px) {
+      header { padding: 48px 20px 56px; }
+      header h1 { font-size: 24px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>tag-art</h1>
-    <p>AIアイコンジェネレーターへ移動します...</p>
-    <p><a href="https://amekazeshinogi.github.io/tag-art/">すぐに移動する</a></p>
-  </div>
+
+<header>
+  <div class="logo">tag-art</div>
+  <h1>タグを選ぶだけで、<br>あなただけのAIアニメアイコンが作れる</h1>
+  <p>髪型・表情・服装など豊富なタグを組み合わせて、SNSやプロフィール用のオリジナルアイコンを無料で生成できます。</p>
+  <a class="cta-btn" href="https://amekazeshinogi.github.io/tag-art/">今すぐ作ってみる</a>
+</header>
+
+<main class="container">
+
+  <section>
+    <h2>tag-art とは</h2>
+    <p>
+      tag-art は、タグを選択するだけで自分だけのアニメ風AIアイコンを生成できる無料のWebサービスです。
+      イラストの専門知識やソフトのインストールは一切不要。ブラウザ上で数タップするだけで、
+      SNSのプロフィール画像や配信用アイコンにぴったりのオリジナル画像を作成できます。
+    </p>
+    <p>
+      1日3回まで無料で利用可能で、生成したアイコンはギャラリーに保存され、いつでも見返すことができます。
+    </p>
+  </section>
+
+  <section>
+    <h2>主な特徴</h2>
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">🏷️</div>
+        <h3>タグを選ぶだけ</h3>
+        <p>髪型・前髪・表情・服装など、カテゴリ別に整理されたタグから好きな組み合わせを選ぶだけで生成できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>インストール不要</h3>
+        <p>ブラウザだけで完結。アプリのダウンロードやアカウント登録の手間なく、すぐに使い始められます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🖼️</div>
+        <h3>ギャラリー機能</h3>
+        <p>過去に生成したアイコンは自動保存され、ギャラリーページからいつでも見返し・再ダウンロードが可能です。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🌐</div>
+        <h3>多言語対応</h3>
+        <p>日本語・英語・中国語・韓国語など複数言語のインターフェースに対応しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>使い方</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>tag-art にアクセス</h3>
+          <p>アカウント登録なしでもすぐに利用を開始できます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>好きなタグを選択</h3>
+          <p>髪型・表情・服装などのカテゴリから、作りたいイメージに合うタグを組み合わせます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>生成してダウンロード</h3>
+          <p>ボタンひとつでAIがアイコンを生成。気に入ったらそのままダウンロードして利用できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <div class="faq-item">
+      <h3>Q. 無料で使えますか？</h3>
+      <p>A. はい、1日3回まで無料でご利用いただけます。</p>
+    </div>
+    <div class="faq-item">
+      <h3>Q. 生成したアイコンは商用利用できますか？</h3>
+      <p>A. 個人のプロフィールアイコンとしての利用を想定しています。詳しい利用条件はサービス内のプライバシーポリシーをご確認ください。</p>
+    </div>
+    <div class="faq-item">
+      <h3>Q. スマートフォンでも使えますか？</h3>
+      <p>A. はい、スマートフォン・タブレット・PCのいずれのブラウザからもご利用いただけます。</p>
+    </section>
+
+  <section class="cta-center">
+    <h2>今すぐ自分だけのアイコンを作ろう</h2>
+    <p>登録不要・無料ですぐに始められます。</p>
+    <a class="cta-secondary" href="https://amekazeshinogi.github.io/tag-art/">tag-art を使ってみる</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 tag-art</p>
+  <p>
+    <a href="https://amekazeshinogi.github.io/tag-art/">tag-art トップ</a>
+    <a href="https://amekazeshinogi.github.io/tag-art/privacy.html">プライバシーポリシー</a>
+  </p>
+</footer>
+
 </body>
 </html>
